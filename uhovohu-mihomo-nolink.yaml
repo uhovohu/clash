@@ -318,6 +318,7 @@ rule-providers:
   # ══════════════════════════════════════════
   R-icloudprivaterelay:   {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/icloudprivaterelay.mrs"}          # iCloud 专用代理
   R-reject:               {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/reject.mrs"}                      # 自定拦截域名
+  R-pcdn:                 {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/pcdn.mrs"}                        # PCDN、P2P（立刻拒绝）
   R-reject-ip:            {<<: *ip,           url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geoip/reject.mrs"}                        # 自定拦截 IP
   R-ads:                  {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/awavenue.mrs"}                    # 广告（AWAvenue）
   R-ads-misc:             {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/ads-misc.mrs"}                    # 广告杂项
@@ -760,6 +761,7 @@ rules:
   # 1. 拦截（排在最前面）
   # ══════════════════════════════════════════
   - RULE-SET,R-icloudprivaterelay,REJECT-DROP       # iCloud 专用代理
+  - RULE-SET,R-pcdn,REJECT                          # PCDN、P2P（立刻拒绝，App 马上换回正规服务器）
   - RULE-SET,R-reject,REJECT-DROP                   # 自定拦截域名
   - RULE-SET,R-reject-ip,REJECT-DROP,no-resolve     # 自定拦截 IP
   - RULE-SET,R-ads,REJECT-DROP                      # 广告（AWAvenue）
