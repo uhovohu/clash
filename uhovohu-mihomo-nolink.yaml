@@ -320,6 +320,7 @@ rule-providers:
   R-reject:               {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/reject.mrs"}                      # 自定拦截域名
   R-pcdn:                 {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/pcdn.mrs"}                        # PCDN、P2P（立刻拒绝）
   R-reject-ip:            {<<: *ip,           url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geoip/reject.mrs"}                        # 自定拦截 IP
+  R-pcdn-ip:              {<<: *ip,           url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geoip/pcdn.mrs"}                          # PCDN、P2P 服务器 IP（立刻拒绝）
   R-ads:                  {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/awavenue.mrs"}                    # 广告（AWAvenue）
   R-ads-misc:             {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/ads-misc.mrs"}                    # 广告杂项
   R-httpdns-cn:           {<<: *domain,       url: "https://raw.githubusercontent.com/uhovohu/mihomo-rules/meta/geo/geosite/category-httpdns-cn.mrs"}         # 国内 HTTPDNS
@@ -762,6 +763,7 @@ rules:
   # ══════════════════════════════════════════
   - RULE-SET,R-icloudprivaterelay,REJECT-DROP       # iCloud 专用代理
   - RULE-SET,R-pcdn,REJECT                          # PCDN、P2P（立刻拒绝，App 马上换回正规服务器）
+  - RULE-SET,R-pcdn-ip,REJECT,no-resolve            # PCDN、P2P 服务器 IP（打洞服务器按 IP 直连时也拦住）
   - RULE-SET,R-reject,REJECT-DROP                   # 自定拦截域名
   - RULE-SET,R-reject-ip,REJECT-DROP,no-resolve     # 自定拦截 IP
   - RULE-SET,R-ads,REJECT-DROP                      # 广告（AWAvenue）
