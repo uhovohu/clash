@@ -197,7 +197,6 @@ dns:
     - "rule-set:R-appleakamai"               # 苹果 Akamai 地址
     - "rule-set:R-alibaba@cn"                # 阿里国内
     - "rule-set:R-bytedance@cn"              # 字节国内（抖音、飞书等）
-    - "rule-set:R-jd@cn"                     # 京东国内
     - "rule-set:R-meituan"                   # 美团
     - "rule-set:R-netease@cn"                # 网易国内
     - "rule-set:R-getui"                     # 个推

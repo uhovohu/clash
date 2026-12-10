@@ -212,7 +212,6 @@ dns:
     - "rule-set:R-baidu"                     # 百度
     - "rule-set:R-huawei@cn"                 # 华为国内
     - "rule-set:R-xiaomi@cn"                 # 小米国内
-    - "rule-set:R-jd@cn"                     # 京东国内
     - "rule-set:R-meituan"                   # 美团
     - "rule-set:R-netease@cn"                # 网易国内
     - "rule-set:R-bilibili@cn"               # B 站国内
