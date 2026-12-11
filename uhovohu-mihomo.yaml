@@ -208,7 +208,6 @@ dns:
     - "rule-set:R-apple"                     # 苹果全家
     - "rule-set:R-appleakamai"               # 苹果 Akamai 地址
     - "rule-set:R-alibaba@cn"                # 阿里国内
-    - "rule-set:R-bytedance@cn"              # 字节国内（抖音、飞书等）
     - "rule-set:R-baidu"                     # 百度
     - "rule-set:R-huawei@cn"                 # 华为国内
     - "rule-set:R-xiaomi@cn"                 # 小米国内
