@@ -57,7 +57,7 @@
 
 建议使用仅包含节点信息的纯节点订阅。
 
-<img src="https://raw.githubusercontent.com/uhovohu-glitch/clash/main/icons/link-preview.png" width="100%">
+<img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/link-preview.png" width="100%">
 
 ## 策略组
 
@@ -100,11 +100,11 @@ Pay、SaaS、Cloudflare、Amazon、Akamai 为多个服务共用的公共分组,�
 
 推荐使用 **zashboard** 面板,外观设置:`策略组图标尺寸 24 / 策略组图标间距 6`。
 
-| <img src="https://raw.githubusercontent.com/uhovohu-glitch/clash/main/icons/zashboard-phone-dark.png" width="100%"> | <img src="https://raw.githubusercontent.com/uhovohu-glitch/clash/main/icons/zashboard-phone-light.png" width="100%"> |
+| <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/zashboard-phone-dark.png" width="100%"> | <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/zashboard-phone-light.png" width="100%"> |
 |:---:|:---:|
 | Dark | Light |
 
-| <img src="https://raw.githubusercontent.com/uhovohu-glitch/clash/main/icons/zashboard-pc-dark.png" width="100%"> | <img src="https://raw.githubusercontent.com/uhovohu-glitch/clash/main/icons/zashboard-pc-light.png" width="100%"> |
+| <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/zashboard-pc-dark.png" width="100%"> | <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/zashboard-pc-light.png" width="100%"> |
 |:---:|:---:|
 | Dark | Light |
 
