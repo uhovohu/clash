@@ -16,13 +16,40 @@
 
 规则集均引用自 [uhovohu/mihomo-rules](https://github.com/uhovohu/mihomo-rules),每日自动更新。本仓库 `Rules/` 目录已停止维护,仅为兼容旧链接保留。
 
-## 客户端设置
+## 客户端设置 ⚠️⚠️⚠️ 重点:推荐 Windows 用户认真阅读
+
+### Clash Verge Rev v2.6.0 设置(Windows)
+
+在 Windows 上使用本配置,推荐**开启虚拟网卡模式**(即 **TUN 模式**),并**按下图设置**,以避免 DNS 泄漏。
+
+开启虚拟网卡模式需要**管理员权限**,建议右键点击软件图标,选择「**以管理员身份运行**」。
+
+| <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/windows-clash-settings.png" width="100%"> | <img src="https://raw.githubusercontent.com/uhovohu/clash/main/icons/windows-tun-settings.png" width="100%"> |
+|:---:|:---:|
+| Clash 设置 | 虚拟网卡模式 |
+
+采用以上设置后:
+
+- 纯 IPv6 代理节点**无法使用**。
+- 同时使用公司内网 VPN 等,可能造成**无法连接**。
+
+> 注:采用此方式,**无需再关闭** Windows 的「多宿主名称解析策略」。该策略的说明参见 [教程](https://wildprobe.com/soft-technical/dnsleak/)。
+
+### Clash Verge Rev v2.6.0 设置(macOS)
+
+- **系统 DNS**:开启虚拟网卡模式(即 TUN 模式)后,软件会将 macOS 的系统 DNS 修改为 `114.114.114.114`、`223.5.5.5`、`1.1.1.1`。
+- **严格路由**:该选项在 macOS 上无效,无需开启。
+- **浏览器安全 DNS**:使用 Chrome、Edge 等浏览器时,开启「使用安全 DNS」会导致 DNS 查询**绕过本配置**,请**将其关闭**。
+
+**结论**:软件修改系统 DNS 后是否会造成 DNS 泄漏,目前**尚不明确**,请**以实际测试为准**。
+
+### 其他客户端
 
 **mihomo 内核类应用**
 
 | 设置项 | 推荐值 |
 |---|---|
-| IPv6 | 开启 |
+| IPv6 | 开启(Windows 平台的 Clash Verge Rev 除外) |
 | TUN 模式 | 开启 |
 | DNS 模式 | fake-ip |
 | DNS 覆写 | 关闭 |
@@ -37,16 +64,16 @@
 | TCP 代理模式 | TPROXY |
 | UDP 代理模式 | TUN |
 
-- Windows 平台如仍检测到 DNS 泄漏,请关闭「多宿主名称解析策略」,参见 [教程](https://wildprobe.com/soft-technical/dnsleak/)。
+- ~~Windows 平台如仍检测到 DNS 泄漏,请关闭「多宿主名称解析策略」,参见 [教程](https://wildprobe.com/soft-technical/dnsleak/)。~~
 
 ## IPv6
 
-本配置支持 IPv6 连接,但不进行 IPv6 DNS 解析:
+本配置支持 IPv6 连接,但不进行 IPv6 DNS 解析(最终效果:**IPv6 代理节点可用,IPv6 DNS 解析关闭**):
 
 - `ipv6: true`:接管设备的 IPv6 流量,防止其绕过代理,并可连接 IPv6 节点。
 - `dns.ipv6: false`:不向设备返回 IPv6 地址,应用通过 IPv4 访问网站。
 
-以上两项请保持不变。iOS 设备由无 IPv6 网络切换至有 IPv6 网络后,需重新连接一次。
+mihomo 图形界面(GUI)客户端种类繁多,以上两项可能**被客户端的默认设置更改**。如出现泄漏,建议**优先排查此处**,并以本配置为准;Windows 平台的 Clash Verge Rev 按上文设置。
 
 ## 链式代理
 
